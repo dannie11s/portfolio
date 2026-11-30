@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Danniel Serrano | Software Developer & OJT Candidate</title>
   <meta name="description" content="Portfolio of Danniel Serrano - BS Computer Science student majoring in Software Development, seeking a 240+ hour OJT/Internship in Software Engineering, Web/Mobile Development, or IT Support.">
-  <meta name="keywords" content="Danniel Serrano, Computer Science, OJT, Internship, BPSU, Full Stack Developer, Software Development, Ionic, Angular, PHP, MySQL">
+  <meta name="keywords" content="Danniel Serrano, Computer Science, OJT, Internship, BPSU, Full Stack Developer, Software Development, React Native, React, JavaScript, PHP, MySQL">
   <meta name="author" content="Danniel Serrano">
 
   <!-- Open Graph / Social Sharing -->
@@ -143,11 +143,13 @@
           <div class="profile-card-glass">
             <div class="profile-img-container">
               <div class="profile-avatar-circle">
-                <span class="avatar-initials">DS</span>
-                <img src="profile.jpg" alt="Danniel Serrano" class="profile-img" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                <img src="profile.jpg" alt="Danniel Serrano" class="profile-img">
+              </div>
+              <div class="floating-tech-badge badge-top-left">
+                <i class="fa-brands fa-js"></i> JavaScript
               </div>
               <div class="floating-tech-badge badge-top-right">
-                <i class="fa-brands fa-angular"></i> Ionic-Angular
+                <i class="fa-brands fa-react"></i> React Native
               </div>
               <div class="floating-tech-badge badge-bottom-left">
                 <i class="fa-brands fa-php"></i> PHP & MySQL
@@ -298,7 +300,9 @@
               <h3>Web & Mobile Development</h3>
             </div>
             <div class="skills-chips">
-              <span class="chip"><i class="fa-brands fa-angular"></i> Ionic-Angular</span>
+              <span class="chip"><i class="fa-brands fa-react"></i> React Native</span>
+              <span class="chip"><i class="fa-brands fa-react"></i> React.js</span>
+              <span class="chip"><i class="fa-brands fa-js"></i> JavaScript</span>
               <span class="chip"><i class="fa-brands fa-android"></i> Android Studio</span>
               <span class="chip"><i class="fa-solid fa-window-maximize"></i> ASP.NET</span>
               <span class="chip"><i class="fa-solid fa-network-wired"></i> REST APIs</span>
@@ -388,17 +392,24 @@
             <div class="project-info">
               <h3 class="project-title">SuGuard: Smart Sugar Consumption Monitoring & Recommendation System</h3>
               <p class="project-desc">
-                A cross-platform hybrid mobile application engineered to assist users in managing daily sugar intake, preventing lifestyle diseases, and cultivating healthier dietary habits through automated scanning and intelligent feedback.
+                A cross-platform mobile application engineered with <strong>React Native, React, and JavaScript</strong> to assist users in managing daily sugar intake, preventing lifestyle diseases, and cultivating healthier dietary habits through automated camera-based OCR scanning and intelligent nutritional recommendations.
               </p>
 
               <div class="project-key-features">
                 <h4><i class="fa-solid fa-gear"></i> Core Engineering Highlights:</h4>
                 <div class="feature-bullets">
                   <div class="feature-item">
+                    <i class="fa-brands fa-react"></i>
+                    <div>
+                      <strong>React Native & React Mobile Frontend:</strong>
+                      <span>Engineered responsive, component-driven mobile screens using React Native, React, and Expo, delivering fluid native performance.</span>
+                    </div>
+                  </div>
+                  <div class="feature-item">
                     <i class="fa-solid fa-camera"></i>
                     <div>
                       <strong>Camera-Based OCR Nutrition Label Scanning:</strong>
-                      <span>Real-time image text extraction to instantly parse nutritional values and sugar contents from packaged products.</span>
+                      <span>Real-time image text extraction using OCR to instantly parse nutritional values and sugar contents from packaged products.</span>
                     </div>
                   </div>
                   <div class="feature-item">
@@ -426,21 +437,22 @@
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <div>
                       <strong>Production Cloud Deployment:</strong>
-                      <span>Deployed seamlessly using Vercel for web endpoints and Expo for hybrid mobile runtime.</span>
+                      <span>Deployed seamlessly using Vercel for web endpoints and Expo Application Services for cross-platform mobile delivery.</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="project-tech-stack">
-                <span class="tech-tag">Ionic</span>
-                <span class="tech-tag">Angular</span>
+                <span class="tech-tag">React Native</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Expo</span>
                 <span class="tech-tag">PHP</span>
                 <span class="tech-tag">MySQL</span>
                 <span class="tech-tag">REST API</span>
                 <span class="tech-tag">OCR</span>
                 <span class="tech-tag">Vercel</span>
-                <span class="tech-tag">Expo</span>
               </div>
 
               <div class="project-actions">
@@ -761,7 +773,7 @@
         
         <h4>Technical Architecture</h4>
         <ul>
-          <li><strong>Client Side:</strong> Hybrid mobile application built using <code>Ionic-Angular</code>, allowing smooth multi-platform execution across Android and iOS devices.</li>
+          <li><strong>Client Side:</strong> Mobile application engineered using <code>React Native</code> and <code>React (JavaScript)</code> with <code>Expo</code>, allowing smooth multi-platform execution across Android and iOS devices with native responsiveness.</li>
           <li><strong>Machine Vision / OCR:</strong> Integrated optical character recognition module to read nutrition facts labels, extract grams of sugar per serving, and compare against WHO recommended limits.</li>
           <li><strong>Backend API:</strong> Lightweight and resilient RESTful API written in <code>PHP</code>, interfacing with an optimized <code>MySQL</code> relational database.</li>
           <li><strong>DevOps & Hosting:</strong> Deployed with automated CI/CD using <code>Vercel</code> and <code>Expo Application Services</code>.</li>
