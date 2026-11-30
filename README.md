@@ -9,18 +9,18 @@ Modern, responsive developer portfolio tailored for **Danniel Serrano**, Compute
 You have two simple, 100% free ways to make this portfolio live and shareable with hiring managers and internship coordinators:
 
 ### Option 1: GitHub Pages (Recommended — Permanent & Free)
-Your GitHub profile is: **[github.com/danniells](https://github.com/danniells)**
+Your GitHub profile is: **[github.com/dannie11s](https://github.com/dannie11s)**
 
 1. **Create a new repository on GitHub:**
    - Go to [github.com/new](https://github.com/new)
-   - Repository name: `portfolio` (or `danniells.github.io` for a root URL)
+   - Repository name: `portfolio` (or `dannie11s.github.io` for a root URL)
    - Set visibility to **Public**
    - Click **Create repository**
 
 2. **Push your code from this folder:**
    Open terminal / PowerShell in this folder and run:
    ```bash
-   git remote add origin https://github.com/danniells/portfolio.git
+   git remote add origin https://github.com/dannie11s/portfolio.git
    git branch -M main
    git push -u origin main
    ```
@@ -30,7 +30,7 @@ Your GitHub profile is: **[github.com/danniells](https://github.com/danniells)**
    - Under **Build and deployment** → **Branch**, select `main` and `/ (root)`.
    - Click **Save**.
    - In 1–2 minutes, your website is live at:
-     👉 **`https://danniells.github.io/portfolio/`**
+     👉 **`https://dannie11s.github.io/portfolio/`**
 
 ---
 
