@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initScrollSpy();
   initSmoothScroll();
+  initSuGuardCarousel();
 });
 
 /* --------------------------------------------------------------------------
@@ -205,3 +206,156 @@ window.handleFormSubmit = function(event) {
   // Trigger mail client
   window.location.href = mailtoLink;
 };
+
+/* --------------------------------------------------------------------------
+   SuGuard Swipeable Phone Screen Carousel
+   -------------------------------------------------------------------------- */
+function initSuGuardCarousel() {
+  const phoneMockup = document.getElementById('suguard-phone-mockup');
+  const track = document.getElementById('suguard-carousel-track');
+  if (!phoneMockup || !track) return;
+
+  const viewport = track.parentElement;
+  const slides = Array.from(track.querySelectorAll('.mockup-slide'));
+  const prevBtn = document.getElementById('suguard-prev-btn');
+  const nextBtn = document.getElementById('suguard-next-btn');
+  const titleEl = document.getElementById('suguard-slide-title');
+  const counterEl = document.getElementById('suguard-slide-counter');
+  const dots = Array.from(document.querySelectorAll('#suguard-carousel-dots .carousel-dot'));
+  const stepPills = Array.from(document.querySelectorAll('#suguard-step-pills .step-pill'));
+
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  // Pointer drag state
+  let isPointerDown = false;
+  let isHorizontalDrag = false;
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let dragStartTime = 0;
+
+  function goToSlide(index) {
+    currentIndex = (index + totalSlides) % totalSlides;
+    track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+
+    const activeSlide = slides[currentIndex];
+    if (titleEl && activeSlide) {
+      titleEl.textContent = activeSlide.dataset.title || '';
+    }
+    if (counterEl) {
+      counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    }
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentIndex);
+    });
+
+    stepPills.forEach((pill, idx) => {
+      pill.classList.toggle('active', idx === currentIndex);
+    });
+  }
+
+  prevBtn?.addEventListener('click', () => goToSlide(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.dataset.index);
+      if (!Number.isNaN(idx)) goToSlide(idx);
+    });
+  });
+
+  stepPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.dataset.index);
+      if (!Number.isNaN(idx)) goToSlide(idx);
+    });
+  });
+
+  phoneMockup.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToSlide(currentIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToSlide(currentIndex + 1);
+    }
+  });
+
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isPointerDown = true;
+    isHorizontalDrag = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    deltaX = 0;
+    dragStartTime = Date.now();
+  });
+
+  viewport.addEventListener('pointermove', (e) => {
+    if (!isPointerDown) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!isHorizontalDrag) {
+      if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+        isHorizontalDrag = true;
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture?.(e.pointerId);
+      } else if (Math.abs(dy) > 10) {
+        isPointerDown = false;
+        return;
+      } else {
+        return;
+      }
+    }
+
+    deltaX = dx;
+    const width = viewport.clientWidth || 1;
+    // Apply rubber-band resistance at the first and last slide
+    let resistedDelta = deltaX;
+    if ((currentIndex === 0 && deltaX > 0) || (currentIndex === totalSlides - 1 && deltaX < 0)) {
+      resistedDelta = deltaX * 0.3;
+    }
+
+    const baseOffsetPx = -currentIndex * width;
+    track.style.transform = `translate3d(${baseOffsetPx + resistedDelta}px, 0, 0)`;
+  });
+
+  function finishDrag(e) {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+
+    if (isHorizontalDrag) {
+      viewport.classList.remove('is-dragging');
+      if (e?.pointerId !== undefined) {
+        try {
+          viewport.releasePointerCapture?.(e.pointerId);
+        } catch (_) {}
+      }
+
+      const width = viewport.clientWidth || 1;
+      const elapsed = Date.now() - dragStartTime;
+      const isQuickSwipe = elapsed < 260 && Math.abs(deltaX) > 32;
+      const isFarSwipe = Math.abs(deltaX) > width * 0.18;
+
+      if ((isQuickSwipe || isFarSwipe) && deltaX < 0 && currentIndex < totalSlides - 1) {
+        goToSlide(currentIndex + 1);
+      } else if ((isQuickSwipe || isFarSwipe) && deltaX > 0 && currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      } else {
+        goToSlide(currentIndex);
+      }
+    }
+
+    isHorizontalDrag = false;
+    deltaX = 0;
+  }
+
+  viewport.addEventListener('pointerup', finishDrag);
+  viewport.addEventListener('pointercancel', finishDrag);
+
+  goToSlide(0);
+}

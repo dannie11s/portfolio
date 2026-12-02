@@ -466,14 +466,65 @@
             </div>
 
             <div class="project-visual-preview">
-              <div class="mockup-phone">
-                <div class="mockup-notch"></div>
-                <div class="mockup-screen-container">
-                  <img src="suguard-dashboard.jpg" alt="SuGuard React Native Mobile App Dashboard" class="mockup-screen-img">
+              <div class="phone-carousel-stage">
+                <button type="button" class="carousel-nav-btn carousel-prev" id="suguard-prev-btn" aria-label="Previous app screen">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="mockup-phone" id="suguard-phone-mockup" tabindex="0" aria-label="SuGuard app screenshots carousel. Swipe, drag, or use arrow keys to navigate.">
+                  <div class="mockup-notch"></div>
+                  <div class="mockup-screen-container">
+                    <div class="mockup-carousel-track" id="suguard-carousel-track">
+                      <div class="mockup-slide" data-title="Login & Authentication" data-short="Login">
+                        <img src="suguard_login.jpg" alt="SuGuard Login Page" class="mockup-screen-img" draggable="false">
+                      </div>
+                      <div class="mockup-slide" data-title="Sugar Intake Dashboard" data-short="Dashboard">
+                        <img src="suguard-dashboard.jpg" alt="SuGuard Mobile App Dashboard" class="mockup-screen-img" draggable="false">
+                      </div>
+                      <div class="mockup-slide" data-title="OCR Nutrition Label Scanner" data-short="OCR Scan">
+                        <img src="suguard-scanner.jpg" alt="SuGuard OCR Nutrition Facts Scanner" class="mockup-screen-img" draggable="false">
+                      </div>
+                      <div class="mockup-slide" data-title="Health Assessment & Alternatives" data-short="Result">
+                        <img src="suguard-result.jpg" alt="SuGuard Assessment Result and Healthier Alternatives" class="mockup-screen-img" draggable="false">
+                      </div>
+                      <div class="mockup-slide" data-title="Intake History & Nutrient Breakdown" data-short="History">
+                        <img src="suguard-history.jpg" alt="SuGuard History and Nutrient Analytics" class="mockup-screen-img" draggable="false">
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="mockup-badge-live">
-                  <span class="live-dot"></span> SuGuard Production UI
+
+                <button type="button" class="carousel-nav-btn carousel-next" id="suguard-next-btn" aria-label="Next app screen">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="carousel-controls">
+                <div class="carousel-caption-pill">
+                  <span class="live-dot"></span>
+                  <span id="suguard-slide-title">Login & Authentication</span>
+                  <span class="slide-counter" id="suguard-slide-counter">1 / 5</span>
                 </div>
+
+                <div class="carousel-dots" id="suguard-carousel-dots" role="tablist" aria-label="Choose app screen">
+                  <button type="button" class="carousel-dot active" data-index="0" aria-label="View Login screen"></button>
+                  <button type="button" class="carousel-dot" data-index="1" aria-label="View Dashboard screen"></button>
+                  <button type="button" class="carousel-dot" data-index="2" aria-label="View OCR Scanner screen"></button>
+                  <button type="button" class="carousel-dot" data-index="3" aria-label="View Assessment Result screen"></button>
+                  <button type="button" class="carousel-dot" data-index="4" aria-label="View History screen"></button>
+                </div>
+
+                <div class="carousel-step-pills" id="suguard-step-pills">
+                  <button type="button" class="step-pill active" data-index="0">Login</button>
+                  <button type="button" class="step-pill" data-index="1">Dashboard</button>
+                  <button type="button" class="step-pill" data-index="2">OCR Scan</button>
+                  <button type="button" class="step-pill" data-index="3">Result</button>
+                  <button type="button" class="step-pill" data-index="4">History</button>
+                </div>
+
+                <p class="carousel-swipe-hint">
+                  <i class="fa-solid fa-hand-pointer"></i> Swipe or drag screen to explore features
+                </p>
               </div>
             </div>
           </div>
